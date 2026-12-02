@@ -1,0 +1,29 @@
+[
+  {
+    "id": "fully-supported",
+    "name": "Fully Supported",
+    "description": "Every statement in the answer is backed by the refund policy, including a paraphrase of the processing time.",
+    "document": "Our company offers refunds within 30 days of purchase. Refunds are processed within 5 business days.",
+    "answer": "Customers can request refunds within 30 days. The refund process takes 5 business days.",
+    "expected": ["SUPPORTED", "SUPPORTED"],
+    "expected_outcome": "Both claims SUPPORTED."
+  },
+  {
+    "id": "contradicted",
+    "name": "Contradicted Policy",
+    "description": "The answer promises refunds on digital subscriptions, which the policy explicitly rules out.",
+    "document": "Digital subscriptions are non-refundable.",
+    "answer": "Customers can receive refunds for digital subscriptions within 10 days.",
+    "expected": ["CONTRADICTED"],
+    "expected_outcome": "The claim is CONTRADICTED by the non-refundable rule."
+  },
+  {
+    "id": "partially-supported",
+    "name": "Partially Supported",
+    "description": "The refund window is correct, but the answer misstates the processing time.",
+    "document": "Customers can request refunds within 30 days. Refunds are processed within 5 business days.",
+    "answer": "Customers can request refunds within 30 days. Refunds are processed within 2 business days.",
+    "expected": ["SUPPORTED", "CONTRADICTED"],
+    "expected_outcome": "First claim SUPPORTED; second claim CONTRADICTED (the policy states 5 business days)."
+  }
+]

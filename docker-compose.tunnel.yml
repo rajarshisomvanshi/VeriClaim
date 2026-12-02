@@ -1,0 +1,16 @@
+# Optional overlay: exposes the app on a public, temporary https://*.trycloudflare.com URL.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.tunnel.yml up -d --build
+#   docker compose -f docker-compose.yml -f docker-compose.tunnel.yml logs tunnel | grep trycloudflare.com
+#
+# Quick tunnels need no Cloudflare account. The URL is random and CHANGES whenever the
+# tunnel container restarts. Cloudflare offers no uptime guarantee for quick tunnels.
+# Set LOGS_API_TOKEN in .env before exposing the app publicly.
+services:
+  tunnel:
+    image: cloudflare/cloudflared:2026.11.2
+    command: tunnel --no-autoupdate --url http://frontend:${FRONTEND_PORT:-5173}
+    depends_on:
+      frontend:
+        condition: service_healthy
+    restart: unless-stopped
