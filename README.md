@@ -13,6 +13,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-06B6D4?logo=tailwindcss&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
+[![CI](https://github.com/rajarshisomvanshi/VeriClaim/actions/workflows/ci.yml/badge.svg)](https://github.com/rajarshisomvanshi/VeriClaim/actions/workflows/ci.yml)
 ![Tests](https://img.shields.io/badge/tests-58%20passing-34d399)
 
 </div>
